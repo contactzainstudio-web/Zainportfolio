@@ -1,0 +1,78 @@
+/* ============ SERVICES ============ */
+.svc-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.svc-chip{display:inline-flex;align-items:center;gap:.55rem;padding:.65rem 1.1rem;border-radius:999px;border:1px solid var(--line2);background:var(--glass);font-size:.9rem;font-weight:500;transition:all .4s var(--ease)}
+.svc-chip svg{width:16px;height:16px;color:var(--c)}
+.svc-chip:hover{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c);transform:translateY(-3px)}
+.svc-wrap{position:relative;z-index:2;background:var(--bg)}
+.svc-index{position:fixed;left:max(14px,calc((100vw - 1500px)/2));top:50%;transform:translateY(-50%);z-index:50;opacity:0;pointer-events:none;transition:opacity .5s}
+.svc-index.on{opacity:1;pointer-events:all}
+.svc-index ol{display:flex;flex-direction:column;gap:.4rem}
+.svc-index a{display:flex;align-items:center;gap:.7rem;padding:.3rem .5rem;border-radius:999px;font-size:.72rem;color:var(--dim);font-family:var(--f-d);font-weight:700;transition:color .3s}
+.svc-index a b{width:26px;text-align:center}
+.svc-index a span{max-width:0;overflow:hidden;white-space:nowrap;font-family:var(--f-b);font-weight:500;transition:max-width .5s var(--ease)}
+.svc-index a:hover span,.svc-index a.on span{max-width:150px}
+.svc-index a.on{color:var(--c)}.svc-index a:hover{color:#fff}
+@media(max-width:1500px){.svc-index{display:none}}
+.svc{position:relative;padding:clamp(5rem,10vw,9rem) 0;border-top:1px solid var(--line);overflow:hidden}
+.svc-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 50% at var(--gx,80%) 40%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%)}
+.svc.rev .svc-bg{--gx:20%}
+.svc-num{position:absolute;right:2%;top:2rem;font-family:var(--f-d);font-weight:800;font-size:clamp(10rem,28vw,26rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--c) 40%,transparent);opacity:.5;will-change:transform}
+.svc.rev .svc-num{right:auto;left:2%}
+.svc-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.svc.rev .svc-grid{grid-template-columns:1fr 1.05fr}
+.svc.rev .svc-text{order:2}
+.svc-text{display:flex;flex-direction:column;gap:1.5rem}
+.svc-icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}
+.svc-icon svg{width:28px;height:28px}
+.svc .h-lg{font-size:clamp(2.1rem,4.6vw,4rem);max-width:15ch}
+.svc-block h3{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-bottom:.9rem}
+.svc-list{display:flex;flex-direction:column;gap:.7rem}
+.svc-list li{display:flex;gap:.8rem;align-items:flex-start;color:#d9d7e6}
+.svc-list li svg{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);margin-top:.15rem}
+.svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;margin-top:.6rem}
+.svc-visual{position:sticky;top:calc(var(--nav-h) + 2rem)}
+.sv-stage{position:relative;width:100%;aspect-ratio:1/1;display:grid;place-items:center}
+.sv-ring{position:absolute;inset:4%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--c) 40%,transparent);animation:spin 40s linear infinite;pointer-events:none}
+.sv-frame{position:relative;z-index:2;width:86%;border-radius:var(--r-lg);overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line2));box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 90px color-mix(in srgb,var(--c) 22%,transparent);background:#0b0b12;will-change:transform}
+.sv-frame.sv-phones{width:80%;border:0;box-shadow:none;background:transparent;overflow:visible}
+.sv-frame.sv-phones .m-phones{background:transparent;border-radius:0;overflow:visible}
+.sv-reels{position:relative;z-index:2;display:flex;gap:3%;width:92%;align-items:center}
+.sv-reels .reel{position:relative;flex:1;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line2));box-shadow:0 30px 70px rgba(0,0,0,.6);background:#0b0b12}
+.sv-reels .reel:nth-child(2){transform:translateY(-8%) scale(1.06)}
+.sv-reels .reel:nth-child(odd){transform:translateY(7%)}
+.reel{position:relative;overflow:hidden;background:#0b0b12}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{opacity:0;transition:opacity .5s}
+.reel.playing video,.reel:has(video[src]):hover video{opacity:1}
+.sv-ig{background:#fff}
+.chip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:999px;font-size:.8rem;font-weight:600;background:rgba(12,12,18,.7);border:1px solid var(--line2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;animation:float 6s ease-in-out infinite}
+.chip svg{width:16px;height:16px;color:var(--c)}
+.chip.c1{left:-2%;top:12%}.chip.c2{right:-2%;bottom:12%;animation-delay:1.5s}
+
+/* horizontal draggable strips (video + design showcase) */
+.strip-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:clamp(3.5rem,7vw,6rem);margin-bottom:1.6rem;position:relative}
+.strip-head h3{font-family:var(--f-d);font-weight:800;font-size:clamp(1.4rem,2.6vw,2.2rem);letter-spacing:-.03em}
+.strip{position:relative;display:flex;gap:1.1rem;overflow-x:auto;padding:.4rem max(var(--pad),calc((100vw - 1320px)/2 + var(--pad))) 1.4rem;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.strip-item{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:.8rem}
+.strip-item figcaption b{display:block;font-family:var(--f-d);font-weight:700;font-size:1rem;letter-spacing:-.02em}
+.strip-item figcaption small{color:var(--mut);font-size:.82rem}
+.reel-card{width:clamp(170px,19vw,240px)}
+.reel-card .reel{aspect-ratio:9/16;border-radius:20px;border:1px solid var(--line2);transition:transform .6s var(--ease),border-color .4s}
+.reel-card:hover .reel{transform:translateY(-8px);border-color:var(--c)}
+.reel-card:last-child{width:clamp(300px,34vw,420px)}
+.reel-card:last-child .reel{aspect-ratio:16/9;align-self:stretch}
+.gfx-card{width:clamp(220px,24vw,320px)}
+.gfx-frame{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0d0d14;transition:transform .6s var(--ease),border-color .4s}
+.gfx-frame .m{border-radius:0}
+.gfx-card:hover .gfx-frame{transform:translateY(-8px) rotate(-.6deg);border-color:var(--c)}
+@media(max-width:960px){
+  .svc-grid,.svc.rev .svc-grid{grid-template-columns:1fr}
+  .svc.rev .svc-text{order:0}
+  .svc-visual{position:relative;top:0;order:-1}
+  .sv-stage{aspect-ratio:auto;padding:1rem 0}
+  .sv-frame{width:100%}.sv-frame.sv-phones{width:80%}
+  .sv-ring{display:none}
+  .chip.c1{left:2%;top:-4%}.chip.c2{right:2%;bottom:-3%}
+  .svc-num{opacity:.3}
+}

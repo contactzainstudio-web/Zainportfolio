@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zain-studio.vercel.app/sitemap.xml
